@@ -17,45 +17,121 @@ from typing import Optional
 # Prioridad: Asignación específica por ciudad
 # Configurado para Ecuador: todas las provincias y capitales asignadas al vendedor 39
 CIUDAD_VENDEDOR_MAP = {
-    # Ecuador - Provincias y Capitales - Vendedor 39
-    
-    # Pichincha
-    'Quito': 39,
-    'Pichincha': 39,
-    
-    # Azuay
-    'Cuenca': 39,
-    'Azuay': 39,
-    
-    # Bolívar
-    'Guaranda': 39,
-    'Bolívar': 39,
-    'Bolivar': 39,
-    
+    # Ecuador - Provincias y Capitales - Vendedores
+#Vendedores de Cuenca
+#Juan Pablo-Vendedor 
+
+    # Zamora Chinchipe
+    'Zamora': 39,
+    'Zamora Chinchipe': 39,
+
+    # Loja
+    'Loja': 39,
+
+    # Morona Santiago
+    'Macas': 39,
+    'Morona Santiago': 39,
+
     # Cañar
     'Azogues': 39,
     'Cañar': 39,
     'Canar': 39,
+#Marcos-Vendedor 
+
+    # Azuay
+    'Cuenca': 39,
+    'Azuay': 39,
+
+    # El Oro
+    'Machala': 39,
+    'El Oro': 39,
+
+#Vendedores de Guayaquil
+#Eduardo-Vendedor 
+
+    # Guayas
+    'Guayaquil': 39,
+    'Guayas': 39,
+
+    # Santa Elena
+    'Santa Elena': 39,
+
+    # Los Ríos
+    'Babahoyo': 39,
+    'Los Ríos': 39,
+    'Los Rios': 39,
+
+#Vendedores de Manta
+#Javier-Vendedor 
+
+    # Manabí
+    'Portoviejo': 39,
+    'Manabí': 39,
+    'Manabi': 39,
+    'Manta': 39,  # Ciudad importante de Manabí
     
+    # Esmeraldas
+    'Esmeraldas': 39,
+
+    # Santo Domingo de los Tsáchilas
+    'Santo Domingo': 39,
+    'Santo Domingo de los Tsáchilas': 39,
+    'Santo Domingo de los Tsachilas': 39,
+
+#Vendedores de Quito
+#Miguel Vernaza-Gerente de Ventas
+
+    # Cotopaxi
+    'Latacunga': 39,
+    'Cotopaxi': 39,
+
     # Carchi
     'Tulcán': 39,
     'Tulcan': 39,
     'Carchi': 39,
     
+    # Imbabura
+    'Ibarra': 39,
+    'Imbabura': 39,
+
+    # Bolívar
+    'Guaranda': 39,
+    'Bolívar': 39,
+    'Bolivar': 39,
+
+    # Tungurahua
+    'Ambato': 39,
+    'Tungurahua': 39,
+
     # Chimborazo
     'Riobamba': 39,
     'Chimborazo': 39,
-    
-    # Cotopaxi
-    'Latacunga': 39,
-    'Cotopaxi': 39,
-    
-    # El Oro
-    'Machala': 39,
-    'El Oro': 39,
-    
-    # Esmeraldas
-    'Esmeraldas': 39,
+
+    # Pastaza
+    'Puyo': 39,
+    'Pastaza': 39,
+
+    # Orellana
+    'Francisco de Orellana': 39,
+    'El Coca': 39,
+    'Coca': 39,
+    'Orellana': 39,
+    # Sucumbíos
+    'Nueva Loja': 39,
+    'Lago Agrio': 39,
+    'Sucumbíos': 39,
+    'Sucumbios': 39,
+
+    # Napo
+    'Tena': 39,
+    'Napo': 39,
+
+#Vendedores de Quito
+#Damaris-Vendedor 
+
+    # Pichincha
+    'Quito': 39,
+    'Pichincha': 39,
     
     # Galápagos
     'Puerto Baquerizo Moreno': 39,
@@ -64,67 +140,6 @@ CIUDAD_VENDEDOR_MAP = {
     'Galápagos': 39,
     'Galapagos': 39,
     
-    # Guayas
-    'Guayaquil': 39,
-    'Guayas': 39,
-    
-    # Imbabura
-    'Ibarra': 39,
-    'Imbabura': 39,
-    
-    # Loja
-    'Loja': 39,
-    
-    # Los Ríos
-    'Babahoyo': 39,
-    'Los Ríos': 39,
-    'Los Rios': 39,
-    
-    # Manabí
-    'Portoviejo': 39,
-    'Manabí': 39,
-    'Manabi': 39,
-    'Manta': 39,  # Ciudad importante de Manabí
-    
-    # Morona Santiago
-    'Macas': 39,
-    'Morona Santiago': 39,
-    
-    # Napo
-    'Tena': 39,
-    'Napo': 39,
-    
-    # Orellana
-    'Francisco de Orellana': 39,
-    'El Coca': 39,
-    'Coca': 39,
-    'Orellana': 39,
-    
-    # Pastaza
-    'Puyo': 39,
-    'Pastaza': 39,
-    
-    # Santo Domingo de los Tsáchilas
-    'Santo Domingo': 39,
-    'Santo Domingo de los Tsáchilas': 39,
-    'Santo Domingo de los Tsachilas': 39,
-    
-    # Santa Elena
-    'Santa Elena': 39,
-    
-    # Sucumbíos
-    'Nueva Loja': 39,
-    'Lago Agrio': 39,
-    'Sucumbíos': 39,
-    'Sucumbios': 39,
-    
-    # Tungurahua
-    'Ambato': 39,
-    'Tungurahua': 39,
-    
-    # Zamora Chinchipe
-    'Zamora': 39,
-    'Zamora Chinchipe': 39,
 }
 
 # Mapeo de país a vendedor (fallback si no hay ciudad específica)

@@ -1,4 +1,5 @@
 from typing import Dict, Optional
+from datetime import datetime
 from models.lead import LeadCreate
 from app.odoo_client import OdooClient
 from config.ciudad_vendedor import get_vendedor_por_ciudad
@@ -278,6 +279,14 @@ class LeadService:
                 if value not in ('', None, False):
                     lead_odoo_data[key] = value
         
+        # Agregar nota interna con fecha formateada
+        nota_interna = lead_data.get_nota_interna()
+        if nota_interna:
+            nota_formateada = self._format_internal_note(nota_interna)
+            # En Odoo, el campo 'note' es para notas internas y acepta HTML
+            lead_odoo_data["note"] = nota_formateada
+            print(f"✅ Nota interna agregada con fecha formateada")
+        
         # Log final ANTES de eliminar campos vacíos
         print(f"\n📋 RESUMEN DE DATOS ANTES DE CREAR LEAD:")
         print(f"   ✅ name: {lead_odoo_data.get('name')}")
@@ -289,6 +298,7 @@ class LeadService:
         print(f"   ✅ city: {lead_odoo_data.get('city', 'NO ASIGNADO')}")
         print(f"   ✅ team_id: {lead_odoo_data.get('team_id', 'NO ASIGNADO')}")
         print(f"   ✅ user_id: {lead_odoo_data.get('user_id', 'NO ASIGNADO')}")
+        print(f"   {'✅' if 'note' in lead_odoo_data else '❌'} nota interna: {lead_odoo_data.get('note', 'NO ASIGNADA')[:50] if lead_odoo_data.get('note') else 'NO ASIGNADA'}...")
         print()
         
         # Eliminar campos vacíos (pero NUNCA eliminar country_id, industry_id o actividad si están presentes)
@@ -351,6 +361,23 @@ class LeadService:
         except Exception as e:
             print(f"⚠️  Error en búsqueda alternativa de país: {str(e)}")
             return None
+    
+    def _format_internal_note(self, nota: str) -> str:
+        """
+        Formatea la nota interna con la fecha en negrita.
+        Formato: <b>Fecha:</b> Nota interna
+        
+        Ejemplo: <b>15/01/2025 14:30:</b> El cliente solicita una demo para...
+        """
+        # Obtener fecha y hora actual
+        fecha_actual = datetime.now()
+        # Formato: DD/MM/YYYY HH:MM
+        fecha_formateada = fecha_actual.strftime("%d/%m/%Y %H:%M")
+        
+        # Formatear con HTML: fecha en negrita seguida de la nota
+        nota_html = f"<b>{fecha_formateada}:</b> {nota}"
+        
+        return nota_html
     
     def _get_sales_team_id(self) -> Optional[int]:
         """Busca el ID del equipo de ventas (Sales Team) en Odoo"""

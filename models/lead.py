@@ -55,6 +55,10 @@ class LeadCreate(BaseModel):
     message: Optional[str] = Field(None, description="Mensaje (alternativo)")
     comments: Optional[str] = Field(None, description="Comentarios (alternativo)")
     
+    # Nota interna - para notas internas con fecha formateada
+    nota_interna: Optional[str] = Field(None, description="Nota interna para el lead")
+    internal_note: Optional[str] = Field(None, description="Nota interna (alternativo)")
+    
     # Campos de marketing
     source_id: Optional[int] = Field(None, description="ID de la fuente de marketing")
     medium_id: Optional[int] = Field(None, description="ID del medio de marketing")
@@ -97,6 +101,10 @@ class LeadCreate(BaseModel):
     def get_tipo_contacto(self) -> Optional[str]:
         """Obtiene el tipo de contacto de cualquier campo soportado"""
         return self.tipo_contacto or self.tipo
+    
+    def get_nota_interna(self) -> Optional[str]:
+        """Obtiene la nota interna de cualquier campo soportado"""
+        return self.nota_interna or self.internal_note
 
     class Config:
         json_schema_extra = {
