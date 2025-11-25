@@ -24,29 +24,31 @@ class LeadService:
             
             # 3. Obtener el country_id del partner creado (más confiable)
             partner_country_id = None
-            if lead_data.country_id:
-                try:
-                    partner_info = self.odoo_client.execute_kw(
-                        'res.partner',
-                        'read',
-                        [[partner_id], ['country_id']]
-                    )
-                    if partner_info and len(partner_info) > 0:
-                        country_data = partner_info[0].get('country_id')
-                        if country_data:
-                            # En Odoo, los campos Many2one vienen como [id, name] o False
-                            if isinstance(country_data, (list, tuple)) and len(country_data) > 0:
-                                partner_country_id = country_data[0]  # Tomar solo el ID
-                                print(f"✅ País obtenido del partner: {partner_country_id}")
-                            elif isinstance(country_data, int):
-                                partner_country_id = country_data
-                                print(f"✅ País obtenido del partner (directo): {partner_country_id}")
-                    else:
-                        print(f"⚠️  No se pudo leer información del partner {partner_id}")
-                except Exception as e:
-                    print(f"⚠️  No se pudo obtener country_id del partner: {str(e)}")
-                    import traceback
-                    traceback.print_exc()
+            # Si country_id está vacío, usar Ecuador por defecto para buscar
+            country_to_check = lead_data.country_id if (lead_data.country_id and str(lead_data.country_id).strip()) else "Ecuador"
+            
+            try:
+                partner_info = self.odoo_client.execute_kw(
+                    'res.partner',
+                    'read',
+                    [[partner_id], ['country_id']]
+                )
+                if partner_info and len(partner_info) > 0:
+                    country_data = partner_info[0].get('country_id')
+                    if country_data:
+                        # En Odoo, los campos Many2one vienen como [id, name] o False
+                        if isinstance(country_data, (list, tuple)) and len(country_data) > 0:
+                            partner_country_id = country_data[0]  # Tomar solo el ID
+                            print(f"✅ País obtenido del partner: {partner_country_id}")
+                        elif isinstance(country_data, int):
+                            partner_country_id = country_data
+                            print(f"✅ País obtenido del partner (directo): {partner_country_id}")
+                else:
+                    print(f"⚠️  No se pudo leer información del partner {partner_id}")
+            except Exception as e:
+                print(f"⚠️  No se pudo obtener country_id del partner: {str(e)}")
+                import traceback
+                traceback.print_exc()
             
             # 4. Preparar datos del lead
             lead_odoo_data = self._prepare_lead_data(lead_data, partner_id, partner_country_id)
@@ -95,22 +97,27 @@ class LeadService:
                 "website": lead_data.get_website(),
             }
         
-        # Buscar el ID del país si se proporciona
-        if lead_data.country_id:
-            print(f"🔍 Buscando país '{lead_data.country_id}' para el partner...")
-            country_id = self.odoo_client.search_country(lead_data.country_id)
-            
-            if not country_id:
-                # Intentar búsqueda alternativa por código ISO
-                print(f"⚠️  Búsqueda principal falló para partner, intentando búsqueda alternativa...")
-                country_id = self._search_country_by_code(lead_data.country_id)
-            
-            if country_id:
-                partner_data["country_id"] = country_id
-                print(f"✅✅✅ country_id ASIGNADO AL PARTNER: {country_id} (país: {lead_data.country_id})")
-            else:
-                print(f"⚠️  No se pudo encontrar el país '{lead_data.country_id}' para el partner")
-                print(f"   El partner se creará SIN country_id")
+        # Buscar el ID del país - si está vacío, usar Ecuador por defecto
+        country_to_search = lead_data.country_id
+        if not country_to_search or not str(country_to_search).strip():
+            # Si country_id está vacío, usar Ecuador como valor por defecto
+            country_to_search = "Ecuador"
+            print(f"ℹ️  country_id está vacío, usando Ecuador como valor por defecto")
+        
+        print(f"🔍 Buscando país '{country_to_search}' para el partner...")
+        country_id = self.odoo_client.search_country(country_to_search)
+        
+        if not country_id:
+            # Intentar búsqueda alternativa por código ISO
+            print(f"⚠️  Búsqueda principal falló para partner, intentando búsqueda alternativa...")
+            country_id = self._search_country_by_code(country_to_search)
+        
+        if country_id:
+            partner_data["country_id"] = country_id
+            print(f"✅✅✅ country_id ASIGNADO AL PARTNER: {country_id} (país: {country_to_search})")
+        else:
+            print(f"⚠️  No se pudo encontrar el país '{country_to_search}' para el partner")
+            print(f"   El partner se creará SIN country_id")
         
         # Campos personalizados (si existen en tu Odoo)
         if lead_data.actividad:
@@ -151,23 +158,26 @@ class LeadService:
         if lead_data.city:
             lead_odoo_data["city"] = lead_data.city
         
-        # Agregar país al lead - Igual que PHP: buscar y asignar directamente
+        # Agregar país al lead - Si está vacío, usar Ecuador por defecto
         # PHP: if (isset($leadData['country_id']) && $leadData['country_id'] !== '') {
         #       $countryId = $this->getCountryId($leadData['country_id']);
         #       if ($countryId) { $mappedData['country_id'] = $countryId; }
         #     }
-        if lead_data.country_id and str(lead_data.country_id).strip():
-            # Buscar el país (el método search_country ya maneja códigos 2/3 letras y nombres)
-            country_id_final = self.odoo_client.search_country(lead_data.country_id)
-            
-            # Asignar al lead si se encontró (igual que PHP)
-            if country_id_final:
-                lead_odoo_data["country_id"] = country_id_final
-                print(f"✅✅✅ country_id ASIGNADO AL LEAD: {country_id_final} (país: {lead_data.country_id})")
-            else:
-                print(f"⚠️  No se pudo encontrar el país '{lead_data.country_id}' - el lead se creará sin country_id")
+        country_to_search = lead_data.country_id
+        if not country_to_search or not str(country_to_search).strip():
+            # Si country_id está vacío, usar Ecuador como valor por defecto
+            country_to_search = "Ecuador"
+            print(f"ℹ️  country_id está vacío, usando Ecuador como valor por defecto para el lead")
+        
+        # Buscar el país (el método search_country ya maneja códigos 2/3 letras y nombres)
+        country_id_final = self.odoo_client.search_country(country_to_search)
+        
+        # Asignar al lead si se encontró (igual que PHP)
+        if country_id_final:
+            lead_odoo_data["country_id"] = country_id_final
+            print(f"✅✅✅ country_id ASIGNADO AL LEAD: {country_id_final} (país: {country_to_search})")
         else:
-            print("ℹ️  No se proporcionó country_id en el JSON")
+            print(f"⚠️  No se pudo encontrar el país '{country_to_search}' - el lead se creará sin country_id")
         
         # Si hay nombre de empresa, usarlo como partner_name en el lead
         empresa = lead_data.get_empresa()
@@ -186,9 +196,11 @@ class LeadService:
             pass  # Ya se asignó en la línea 240
         elif lead_data.city or lead_data.country_id:
             # Si no hay user_id explícito, intentar asignar por ciudad (con fallback a país)
+            # Si country_id está vacío, usar Ecuador por defecto (la función get_vendedor_por_ciudad ya lo maneja)
+            country_for_vendedor = lead_data.country_id if (lead_data.country_id and str(lead_data.country_id).strip()) else "Ecuador"
             vendedor_id = get_vendedor_por_ciudad(
                 ciudad=lead_data.city,
-                country_id=lead_data.country_id
+                country_id=country_for_vendedor
             )
             if vendedor_id:
                 lead_odoo_data["user_id"] = vendedor_id

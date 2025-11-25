@@ -2,11 +2,76 @@
 
 API REST para integrar WordPress/Automator con Odoo, permitiendo crear leads automáticamente desde formularios web.
 
+## 📋 Requisitos Previos
+
+- **Python 3.9 o superior**
+- **pip** (gestor de paquetes de Python)
+- **Git** (para clonar el repositorio)
+- **Cuenta de Odoo** con credenciales de acceso
+
+Para verificar que tienes Python instalado:
+```bash
+python3 --version  # macOS/Linux
+python --version    # Windows
+```
+
 ## 🚀 Inicio Rápido
 
-### 1. Configuración
+### 1. Clonar el Repositorio
 
-1. **Crea un archivo `.env` en la raíz del proyecto:**
+```bash
+git clone <url-del-repositorio>
+cd bridget-odoo
+```
+
+### 2. Crear el Entorno Virtual
+
+**En macOS/Linux:**
+```bash
+python3 -m venv venv
+```
+
+**En Windows:**
+```bash
+python -m venv venv
+```
+
+### 3. Activar el Entorno Virtual
+
+**En macOS/Linux:**
+```bash
+source venv/bin/activate
+```
+
+**En Windows:**
+```bash
+venv\Scripts\activate
+```
+
+### 4. Instalar las Dependencias
+
+```bash
+pip install -r requirements.txt
+```
+
+Esto instalará:
+- `fastapi` - Framework web para la API
+- `uvicorn` - Servidor ASGI para ejecutar FastAPI
+- `pydantic` - Validación de datos
+- `python-dotenv` - Manejo de variables de entorno
+- `email-validator` - Validación de emails
+- `requests` - Cliente HTTP para conexión con Odoo
+
+### 5. Configurar Variables de Entorno
+
+Crea un archivo `.env` en la raíz del proyecto:
+
+```bash
+touch .env  # En macOS/Linux
+# o crea el archivo manualmente en Windows
+```
+
+Edita el archivo `.env` y agrega tus credenciales de Odoo:
 
 ```env
 ODOO_URL=https://tu-instancia.odoo.com
@@ -15,20 +80,39 @@ ODOO_USERNAME=tu_usuario
 ODOO_PASSWORD=tu_api_key_o_contraseña
 ```
 
-2. **Instala las dependencias:**
+**Nota:** Si usas Odoo.com, usa una API key como contraseña. Puedes generarla en: `Configuración > Usuarios y Compañías > Usuarios > API Keys`
 
-```bash
-source venv/bin/activate
-pip install -r requirements.txt
-```
+### 6. Ejecutar el Servidor
 
-3. **Inicia el servidor:**
-
+**Modo desarrollo (con recarga automática):**
 ```bash
 uvicorn app.main:app --reload
 ```
 
+**Modo producción:**
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
 El servidor estará disponible en: `http://127.0.0.1:8000`
+
+### 7. Verificar que Funciona
+
+Abre tu navegador y visita:
+- **API:** `http://127.0.0.1:8000`
+- **Documentación Swagger:** `http://127.0.0.1:8000/docs`
+- **Documentación ReDoc:** `http://127.0.0.1:8000/redoc`
+- **Health Check:** `http://127.0.0.1:8000/api/leads/health`
+
+### 8. Desactivar el Entorno Virtual (cuando termines)
+
+Cuando termines de trabajar, puedes desactivar el entorno virtual:
+
+```bash
+deactivate
+```
+
+**Nota:** Cada vez que quieras trabajar en el proyecto, recuerda activar el entorno virtual con `source venv/bin/activate` (macOS/Linux) o `venv\Scripts\activate` (Windows).
 
 ## 📮 Uso con Postman
 
@@ -94,8 +178,8 @@ La API soporta múltiples nombres de campos para compatibilidad con WordPress/Au
 | `email` | `email_from` | Email del contacto | ✅ Sí |
 | `partner_id` | `nombre`, `name` | Nombre del contacto | ✅ Sí |
 | `phone` | `telefono`, `contacto` | Teléfono | ❌ No |
-| `city` | - | Ciudad | ❌ No |
-| `country_id` | - | País (nombre o código) | ❌ No |
+| `city` | - | Ciudad (puede incluir coma: "Quito,Pichincha") | ❌ No |
+| `country_id` | - | País (nombre o código). Si está vacío, usa "Ecuador" por defecto | ❌ No |
 | `partner_name` | `empresa` | Nombre de la empresa | ❌ No |
 | `actividad` | - | Actividad/Industria | ❌ No |
 | `tipo_contacto` | `tipo` | Tipo de contacto preferido | ❌ No |
@@ -110,16 +194,16 @@ La API soporta múltiples nombres de campos para compatibilidad con WordPress/Au
 
 ### 📝 Ejemplos de Body JSON
 
-#### Ejemplo 1: Datos Completos
+#### Ejemplo 1: Datos Completos (Ecuador)
 
 ```json
 {
   "email": "juan.perez@example.com",
   "partner_id": "Juan Pérez",
-  "phone": "+34 123 456 789",
-  "city": "Madrid",
-  "country_id": "España",
-  "partner_name": "Mi Empresa S.L.",
+  "phone": "+593 99 123 4567",
+  "city": "Quito,Pichincha",
+  "country_id": "Ecuador",
+  "partner_name": "Mi Empresa S.A.",
   "actividad": "Tecnología",
   "tipo_contacto": "email",
   "website": "https://www.miempresa.com",
@@ -127,22 +211,25 @@ La API soporta múltiples nombres de campos para compatibilidad con WordPress/Au
 }
 ```
 
-#### Ejemplo 2: Con Nombres Alternativos (WordPress/Automator)
+**Nota:** El campo `city` puede venir como `"Quito,Pichincha"` (ciudad y provincia separadas por coma) o solo `"Quito"` o `"Pichincha"`. El sistema buscará ambas partes.
+
+#### Ejemplo 2: Sin country_id (usa Ecuador por defecto)
 
 ```json
 {
   "email": "maria.garcia@example.com",
   "nombre": "María García",
-  "telefono": "612345678",
-  "city": "Barcelona",
-  "country_id": "España",
-  "empresa": "Tech Solutions S.L.",
+  "telefono": "+593 98 765 4321",
+  "city": "Guayaquil",
+  "empresa": "Tech Solutions S.A.",
   "actividad": "Software",
   "tipo": "Teléfono",
   "pagina": "https://techsolutions.com",
   "message": "Quiero más información"
 }
 ```
+
+**Nota:** Como `country_id` no está presente, el sistema usará automáticamente **"Ecuador"** como país por defecto.
 
 #### Ejemplo 3: Datos Mínimos (Solo Campos Requeridos)
 
@@ -153,15 +240,17 @@ La API soporta múltiples nombres de campos para compatibilidad con WordPress/Au
 }
 ```
 
-#### Ejemplo 4: Con Campos Personalizados
+**Nota:** Aunque no se especifique `country_id`, el sistema asignará automáticamente **"Ecuador"** al partner y al lead.
+
+#### Ejemplo 4: Con Campos Personalizados (Ecuador)
 
 ```json
 {
   "email": "ana.martinez@example.com",
   "partner_id": "Ana Martínez",
-  "phone": "655443322",
-  "city": "Sevilla",
-  "country_id": "España",
+  "phone": "+593 97 654 3210",
+  "city": "Cuenca,Azuay",
+  "country_id": "Ecuador",
   "partner_name": "Marketing Pro",
   "actividad": "Marketing Digital",
   "custom_fields": {
@@ -171,6 +260,8 @@ La API soporta múltiples nombres de campos para compatibilidad con WordPress/Au
   }
 }
 ```
+
+**Nota:** El campo `city` puede incluir ciudad y provincia separadas por coma. El sistema buscará ambas partes para asignar el vendedor correcto.
 
 ### ✅ Respuesta Exitosa
 
@@ -208,11 +299,14 @@ Ejemplo: `"Juan Pérez - Mi Empresa S.L."`
 
 ### 3. **Asignación de Vendedor por Ciudad**
 - Si la ciudad tiene un vendedor asignado en `config/ciudad_vendedor.py`, se asigna automáticamente
-- Prioridad: `user_id` explícito > ciudad > sin asignar
+- Soporta ciudades separadas por coma: `"Quito,Pichincha"` → busca ambas partes
+- También funciona con ciudades o provincias individuales: `"Quito"` o `"Pichincha"`
+- Prioridad: `user_id` explícito > ciudad > país > sin asignar
 
 ### 4. **Búsqueda de País**
-- Busca el país por nombre o código
+- Busca el país por nombre o código (ej: "Ecuador", "EC", "ECU")
 - Asigna el `country_id` correcto al lead y al partner
+- **Valor por defecto:** Si `country_id` está vacío o no se proporciona, se usa **"Ecuador"** automáticamente
 
 ### 5. **Idioma**
 - Todos los registros se crean con idioma español (`es_ES`) por defecto
@@ -230,14 +324,31 @@ Ejemplo: `"Juan Pérez - Mi Empresa S.L."`
 
 Edita `config/ciudad_vendedor.py`:
 
+**Configuración actual:** El sistema está configurado específicamente para **Ecuador**, incluyendo todas las provincias y capitales del país.
+
 ```python
 CIUDAD_VENDEDOR_MAP = {
-    'Madrid': 39,        # Vendedor ID 39 recibirá leads de Madrid
-    'Barcelona': None,   # Sin asignar
-    'Quito': 39,         # Vendedor ID 39 recibirá leads de Quito
-    # ... más ciudades
+    # Ecuador - Provincias y Capitales
+    'Quito': 39,              # Capital de Pichincha
+    'Pichincha': 39,          # Provincia
+    'Cuenca': 39,             # Capital de Azuay
+    'Azuay': 39,              # Provincia
+    'Guayaquil': 39,          # Capital de Guayas
+    'Guayas': 39,             # Provincia
+    # ... todas las provincias y capitales de Ecuador
+}
+
+PAIS_VENDEDOR_MAP = {
+    'Ecuador': 39,            # País por defecto
+    'EC': 39,
 }
 ```
+
+**Características:**
+- ✅ Soporta ciudades separadas por coma: `"Quito,Pichincha"` → busca ambas partes
+- ✅ Funciona con ciudades o provincias individuales: `"Quito"` o `"Pichincha"`
+- ✅ Búsqueda case-insensitive (no importa mayúsculas/minúsculas)
+- ✅ Ecuador es el país por defecto si no se especifica `country_id`
 
 ### Valores de Tipo de Contacto
 
@@ -276,8 +387,10 @@ Puedes probar los endpoints directamente desde el navegador.
 - Verifica que no haya firewall bloqueando la conexión
 
 ### El país no se asigna
-- Verifica que el nombre del país coincida con cómo está en Odoo
+- Si `country_id` está vacío, el sistema usa automáticamente **"Ecuador"** como valor por defecto
+- Verifica que el nombre del país coincida con cómo está en Odoo (si especificas uno diferente)
 - Revisa los logs del servidor para ver mensajes de debug
+- El sistema busca por: código de 2 letras → código de 3 letras → nombre
 
 ### La actividad no se asigna
 - Verifica que la industria exista en Odoo

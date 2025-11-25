@@ -7,149 +7,135 @@ También incluye mapeo por país como fallback.
 Formato:
 'Ciudad' => ID_del_vendedor
 
-Ejemplo:
-'Madrid' => 39,  # Vendedor ID 39 recibirá leads de Madrid
-'Barcelona' => 39,  # Vendedor ID 39 recibirá leads de Barcelona
+Este mapeo está configurado específicamente para Ecuador, incluyendo
+todas las provincias y capitales del país.
 """
 
 from typing import Optional
 
 # Mapeo de ciudad a vendedor (user_id en Odoo)
 # Prioridad: Asignación específica por ciudad
+# Configurado para Ecuador: todas las provincias y capitales asignadas al vendedor 39
 CIUDAD_VENDEDOR_MAP = {
-    # España - Vendedor 39
-    'Madrid': 39,
-    'Barcelona': 39,
-    'Valencia': 39,
-    'Sevilla': 39,
-    'Bilbao': 39,
-    'Zaragoza': 39,
-    'Málaga': 39,
-    'Murcia': 39,
-    'Palma': 39,
-    'Las Palmas': 39,
-    'Granada': 39,
+    # Ecuador - Provincias y Capitales - Vendedor 39
     
-    # Ecuador - Vendedor 39
+    # Pichincha
     'Quito': 39,
-    'Guayaquil': 39,
+    'Pichincha': 39,
+    
+    # Azuay
     'Cuenca': 39,
-    'Santo Domingo': 39,
+    'Azuay': 39,
+    
+    # Bolívar
+    'Guaranda': 39,
+    'Bolívar': 39,
+    'Bolivar': 39,
+    
+    # Cañar
+    'Azogues': 39,
+    'Cañar': 39,
+    'Canar': 39,
+    
+    # Carchi
+    'Tulcán': 39,
+    'Tulcan': 39,
+    'Carchi': 39,
+    
+    # Chimborazo
+    'Riobamba': 39,
+    'Chimborazo': 39,
+    
+    # Cotopaxi
+    'Latacunga': 39,
+    'Cotopaxi': 39,
+    
+    # El Oro
     'Machala': 39,
-    'Manta': 39,
+    'El Oro': 39,
     
-    # Portugal - Vendedor 39 (mismo que España)
-    'Lisboa': 39,
-    'Oporto': 39,
-    'Porto': 39,
-    'Coimbra': 39,
-    'Braga': 39,
+    # Esmeraldas
+    'Esmeraldas': 39,
     
-    # Colombia - Vendedor 39
-    'Bogotá': 39,
-    'Bogota': 39,
-    'Medellín': 39,
-    'Medellin': 39,
-    'Cali': 39,
-    'Barranquilla': 39,
-    'Cartagena': 39,
+    # Galápagos
+    'Puerto Baquerizo Moreno': 39,
+    'Puerto Baquerizo': 39,
+    'Baquerizo Moreno': 39,
+    'Galápagos': 39,
+    'Galapagos': 39,
     
-    # Perú - Vendedor 39
-    'Lima': 39,
-    'Arequipa': 39,
-    'Trujillo': 39,
-    'Chiclayo': 39,
+    # Guayas
+    'Guayaquil': 39,
+    'Guayas': 39,
     
-    # Argentina - Vendedor 39
-    'Buenos Aires': 39,
-    'Córdoba': 39,
-    'Rosario': 39,
-    'Mendoza': 39,
+    # Imbabura
+    'Ibarra': 39,
+    'Imbabura': 39,
     
-    # Chile - Vendedor 39
-    'Santiago': 39,
-    'Valparaíso': 39,
-    'Concepción': 39,
+    # Loja
+    'Loja': 39,
     
-    # México - Vendedor 39
-    'Ciudad de México': 39,
-    'Mexico': 39,
-    'Guadalajara': 39,
-    'Monterrey': 39,
-    'Puebla': 39,
+    # Los Ríos
+    'Babahoyo': 39,
+    'Los Ríos': 39,
+    'Los Rios': 39,
     
-    # Otros países latinoamericanos - Vendedor 39
-    'Caracas': 39,
-    'Maracaibo': 39,
-    'San José': 39,
-    'Panamá': 39,
-    'Panama': 39,
-    'San Salvador': 39,
-    'Guatemala': 39,
-    'Tegucigalpa': 39,
-    'Managua': 39,
+    # Manabí
+    'Portoviejo': 39,
+    'Manabí': 39,
+    'Manabi': 39,
+    'Manta': 39,  # Ciudad importante de Manabí
+    
+    # Morona Santiago
+    'Macas': 39,
+    'Morona Santiago': 39,
+    
+    # Napo
+    'Tena': 39,
+    'Napo': 39,
+    
+    # Orellana
+    'Francisco de Orellana': 39,
+    'El Coca': 39,
+    'Coca': 39,
+    'Orellana': 39,
+    
+    # Pastaza
+    'Puyo': 39,
+    'Pastaza': 39,
+    
+    # Santo Domingo de los Tsáchilas
     'Santo Domingo': 39,
-    'La Habana': 39,
-    'Havana': 39,
+    'Santo Domingo de los Tsáchilas': 39,
+    'Santo Domingo de los Tsachilas': 39,
+    
+    # Santa Elena
+    'Santa Elena': 39,
+    
+    # Sucumbíos
+    'Nueva Loja': 39,
+    'Lago Agrio': 39,
+    'Sucumbíos': 39,
+    'Sucumbios': 39,
+    
+    # Tungurahua
+    'Ambato': 39,
+    'Tungurahua': 39,
+    
+    # Zamora Chinchipe
+    'Zamora': 39,
+    'Zamora Chinchipe': 39,
 }
 
 # Mapeo de país a vendedor (fallback si no hay ciudad específica)
 # Se usa cuando la ciudad no está en CIUDAD_VENDEDOR_MAP
+# Ecuador es el país por defecto
 PAIS_VENDEDOR_MAP = {
-    # España y países europeos
-    'España': 39,
-    'Spain': 39,
-    'ES': 39,
-    'Portugal': 39,
-    'PT': 39,
-    
-    # Ecuador
+    # Ecuador - País por defecto - Vendedor 39
     'Ecuador': 39,
     'EC': 39,
-    
-    # Colombia
-    'Colombia': 39,
-    'CO': 39,
-    
-    # Perú
-    'Perú': 39,
-    'Peru': 39,
-    'PE': 39,
-    
-    # Argentina
-    'Argentina': 39,
-    'AR': 39,
-    
-    # Chile
-    'Chile': 39,
-    'CL': 39,
-    
-    # México
-    'México': 39,
-    'Mexico': 39,
-    'MX': 39,
-    
-    # Otros países latinoamericanos
-    'Venezuela': 39,
-    'VE': 39,
-    'Costa Rica': 39,
-    'CR': 39,
-    'Panamá': 39,
-    'Panama': 39,
-    'PA': 39,
-    'El Salvador': 39,
-    'SV': 39,
-    'Guatemala': 39,
-    'GT': 39,
-    'Honduras': 39,
-    'HN': 39,
-    'Nicaragua': 39,
-    'NI': 39,
-    'República Dominicana': 39,
-    'Dominican Republic': 39,
-    'DO': 39,
-    'Cuba': 39,
-    'CU': 39,
+    'ecuador': 39,
+    'ECUADOR': 39,
 }
 
 
@@ -157,10 +143,16 @@ def get_vendedor_por_ciudad(ciudad: str, country_id: Optional[str] = None) -> Op
     """
     Obtiene el ID del vendedor asignado a una ciudad.
     Si no hay asignación por ciudad, intenta buscar por país.
+    Si no se proporciona país, usa Ecuador como país por defecto.
+    
+    Soporta dos formatos de entrada:
+    - "Quito" o "Pichincha" (ciudad o provincia sola)
+    - "Quito,Pichincha" (ciudad y provincia separadas por coma)
     
     Args:
-        ciudad: Nombre de la ciudad
+        ciudad: Nombre de la ciudad (puede incluir comas para separar múltiples valores)
         country_id: Nombre o código del país (opcional, para fallback)
+                   Si no se proporciona, se usa Ecuador por defecto
         
     Returns:
         ID del vendedor o None si no hay asignación
@@ -169,10 +161,36 @@ def get_vendedor_por_ciudad(ciudad: str, country_id: Optional[str] = None) -> Op
         # Si no hay ciudad, intentar buscar solo por país
         if country_id:
             return get_vendedor_por_pais(country_id)
+        # Si no hay ciudad ni país, usar Ecuador como país por defecto
+        return get_vendedor_por_pais('Ecuador')
+    
+    # Normalizar la ciudad (trim)
+    ciudad = ciudad.strip()
+    
+    # Si la ciudad contiene comas, dividir y buscar cada parte
+    # Ejemplo: "Quito,Pichincha" -> ["Quito", "Pichincha"]
+    if ',' in ciudad:
+        partes_ciudad = [parte.strip() for parte in ciudad.split(',') if parte.strip()]
+        
+        # Buscar cada parte en el mapeo
+        for parte in partes_ciudad:
+            parte_lower = parte.lower()
+            for ciudad_mapeo, vendedor_id in CIUDAD_VENDEDOR_MAP.items():
+                if ciudad_mapeo.lower() == parte_lower:
+                    if vendedor_id is not None:
+                        return vendedor_id
+                    # Si la ciudad está mapeada pero tiene None, no usar fallback
+                    return None
+        
+        # Si ninguna parte coincidió, usar fallback por país
+        pais_para_buscar = country_id if country_id else 'Ecuador'
+        vendedor_por_pais = get_vendedor_por_pais(pais_para_buscar)
+        if vendedor_por_pais:
+            return vendedor_por_pais
         return None
     
-    # Normalizar la ciudad (trim y case-insensitive)
-    ciudad_lower = ciudad.strip().lower()
+    # Si no hay comas, buscar la ciudad completa (comportamiento original)
+    ciudad_lower = ciudad.lower()
     
     # Buscar coincidencia exacta (case-insensitive) en el mapeo de ciudades
     for ciudad_mapeo, vendedor_id in CIUDAD_VENDEDOR_MAP.items():
@@ -183,10 +201,11 @@ def get_vendedor_por_ciudad(ciudad: str, country_id: Optional[str] = None) -> Op
             return None
     
     # Si no se encontró la ciudad, intentar buscar por país como fallback
-    if country_id:
-        vendedor_por_pais = get_vendedor_por_pais(country_id)
-        if vendedor_por_pais:
-            return vendedor_por_pais
+    # Si no se proporciona país, usar Ecuador como país por defecto
+    pais_para_buscar = country_id if country_id else 'Ecuador'
+    vendedor_por_pais = get_vendedor_por_pais(pais_para_buscar)
+    if vendedor_por_pais:
+        return vendedor_por_pais
     
     return None
 
