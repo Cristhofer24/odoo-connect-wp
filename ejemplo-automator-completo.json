@@ -1,0 +1,13 @@
+{
+  "email": "{{1564:ELEMFORM:b5fa79a|email}}",
+  "partner_id": "{{1564:ELEMFORM:b5fa79a|name}}",
+  "phone": "{{1564:ELEMFORM:b5fa79a|telefono}}",
+  "city": "{{1564:ELEMFORM:b5fa79a|city}}",
+  "country_id": "{{1564:ELEMFORM:b5fa79a|country}}",
+  "partner_name": "{{1564:ELEMFORM:b5fa79a|company}}",
+  "actividad": "{{1564:ELEMFORM:b5fa79a|field_c9be695}}",
+  "tipo_contacto": "{{1564:ELEMFORM:b5fa79a|where}}",
+  "website": "{{site_url}}",
+  "description": "{{1564:ELEMFORM:b5fa79a|message}}"
+}
+
