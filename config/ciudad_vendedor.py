@@ -22,123 +22,123 @@ CIUDAD_VENDEDOR_MAP = {
 #Juan Pablo-Vendedor 
 
     # Zamora Chinchipe
-    'Zamora': 39,
-    'Zamora Chinchipe': 39,
+    'Zamora': 18,
+    'Zamora Chinchipe': 18,
 
     # Loja
-    'Loja': 39,
+    'Loja': 18,
 
     # Morona Santiago
-    'Macas': 39,
-    'Morona Santiago': 39,
+    'Macas': 18,
+    'Morona Santiago': 18,
 
     # Cañar
-    'Azogues': 39,
-    'Cañar': 39,
-    'Canar': 39,
+    'Azogues': 18,
+    'Cañar': 18,
+    'Canar': 18,
 #Marcos-Vendedor 
 
     # Azuay
-    'Cuenca': 39,
-    'Azuay': 39,
+    'Cuenca': 14,
+    'Azuay': 14,
 
     # El Oro
-    'Machala': 39,
-    'El Oro': 39,
+    'Machala': 14,
+    'El Oro': 14,
 
 #Vendedores de Guayaquil
 #Eduardo-Vendedor 
 
     # Guayas
-    'Guayaquil': 39,
-    'Guayas': 39,
+    'Guayaquil': 13,
+    'Guayas': 13,
 
     # Santa Elena
-    'Santa Elena': 39,
+    'Santa Elena': 13,
 
     # Los Ríos
-    'Babahoyo': 39,
-    'Los Ríos': 39,
-    'Los Rios': 39,
+    'Babahoyo': 13,
+    'Los Ríos': 13,
+    'Los Rios': 13,
 
 #Vendedores de Manta
 #Javier-Vendedor 
 
     # Manabí
-    'Portoviejo': 39,
-    'Manabí': 39,
-    'Manabi': 39,
-    'Manta': 39,  # Ciudad importante de Manabí
-    
+    'Portoviejo': 11,
+    'Manabí': 11,
+    'Manabi': 11,
+    'Manta': 11,  # Ciudad importante de Manabí
+
     # Esmeraldas
-    'Esmeraldas': 39,
+    'Esmeraldas': 11,
 
     # Santo Domingo de los Tsáchilas
-    'Santo Domingo': 39,
-    'Santo Domingo de los Tsáchilas': 39,
-    'Santo Domingo de los Tsachilas': 39,
+    'Santo Domingo': 11,
+    'Santo Domingo de los Tsáchilas': 11,
+    'Santo Domingo de los Tsachilas': 11,
 
 #Vendedores de Quito
 #Miguel Vernaza-Gerente de Ventas
 
     # Cotopaxi
-    'Latacunga': 39,
-    'Cotopaxi': 39,
+    'Latacunga': 9,
+    'Cotopaxi': 9,
 
     # Carchi
-    'Tulcán': 39,
-    'Tulcan': 39,
-    'Carchi': 39,
+    'Tulcán': 9,
+    'Tulcan': 9,
+    'Carchi': 9,
     
     # Imbabura
-    'Ibarra': 39,
-    'Imbabura': 39,
+    'Ibarra': 9,
+    'Imbabura': 9,
 
     # Bolívar
-    'Guaranda': 39,
-    'Bolívar': 39,
-    'Bolivar': 39,
+    'Guaranda': 9,
+    'Bolívar': 9,
+    'Bolivar': 9,
 
     # Tungurahua
-    'Ambato': 39,
-    'Tungurahua': 39,
+    'Ambato': 9,
+    'Tungurahua': 9,
 
     # Chimborazo
-    'Riobamba': 39,
-    'Chimborazo': 39,
+    'Riobamba': 9,
+    'Chimborazo': 9,
 
     # Pastaza
-    'Puyo': 39,
-    'Pastaza': 39,
+    'Puyo': 9,
+    'Pastaza': 9,
 
     # Orellana
-    'Francisco de Orellana': 39,
-    'El Coca': 39,
-    'Coca': 39,
-    'Orellana': 39,
+    'Francisco de Orellana': 9,
+    'El Coca': 9,
+    'Coca': 9,
+    'Orellana': 9,
     # Sucumbíos
-    'Nueva Loja': 39,
-    'Lago Agrio': 39,
-    'Sucumbíos': 39,
-    'Sucumbios': 39,
+    'Nueva Loja': 9,
+    'Lago Agrio': 9,
+    'Sucumbíos': 9,
+    'Sucumbios': 9,
 
     # Napo
-    'Tena': 39,
-    'Napo': 39,
+    'Tena': 9,
+    'Napo': 9,
 
 #Vendedores de Quito
 #Damaris-Vendedor 
 
     # Pichincha
-    'Quito': 39,
-    'Pichincha': 39,
+    'Quito': 10,
+    'Pichincha': 10,
     
     # Galápagos
-    'Puerto Baquerizo Moreno': 39,
-    'Puerto Baquerizo': 39,
-    'Baquerizo Moreno': 39,
-    'Galápagos': 39,
-    'Galapagos': 39,
+    'Puerto Baquerizo Moreno': 10,
+    'Puerto Baquerizo': 10,
+    'Baquerizo Moreno': 10,
+    'Galápagos': 10,
+    'Galapagos': 10,
     
 }
 
@@ -147,10 +147,10 @@ CIUDAD_VENDEDOR_MAP = {
 # Ecuador es el país por defecto
 PAIS_VENDEDOR_MAP = {
     # Ecuador - País por defecto - Vendedor 39
-    'Ecuador': 39,
-    'EC': 39,
-    'ecuador': 39,
-    'ECUADOR': 39,
+    'Ecuador': 7,
+    'EC': 7,
+    'ecuador': 7,
+    'ECUADOR': 7,
 }
 
 
